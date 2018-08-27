@@ -1,5 +1,5 @@
 ## [Parameter file](https://github.com/Fil8/RFInder/wiki/Parameter-file)
-A detailed description of the parameter file used by `rfinder` and its keywords can be found [here](https://github.com/Fil8/RFIndner/wiki/Parameter-file).
+A detailed description of the parameter file used by `rfinder` and its keywords can be found [here](https://github.com/Fil8/RFInder/wiki/Parameter-file).
 
 ## [Tutorials](https://github.com/Fil8/RFInder/tree/master/tutorials)
 
