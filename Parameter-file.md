@@ -1,4 +1,4 @@
-[**rfinder_default.yml**](https://github.com/Fil8/SHARPener/blob/master/rfinder_default.yml)
+[**rfinder_default.yml**](https://github.com/Fil8/RFInder/blob/master/rfinder_default.yml)
 
 ```
 general:
