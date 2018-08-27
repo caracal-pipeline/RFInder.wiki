@@ -42,9 +42,9 @@ plots
     __helpstr: plot rfi over different axes 
     enable: false
     plot_noise: 'rfi' 
-    plot_long_short: false #RA(hms):DEC(hms) centre of the field for catalog query
+    plot_long_short: false
 ```
 * **plots**:  
     * enable: if True this module is enabled (`True/False`)
     * plot_noise: choose to plot % of RFI, 'rfi', or noise, 'noise', in 1D plots (`'str'`)
-    * plot_long_short: (`True/False`)
+    * plot_long_short: plot all baselines, or only the short and the long. All baselines are divided in long and short dividing in two the total number of baselines ordered by length (`all/long/short`)
