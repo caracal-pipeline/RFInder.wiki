@@ -20,7 +20,15 @@ rfi:
     bad_antenna: [4]     
     rms_clip: 30 
     noise_measure_edges: [1.2890e9, 1.300e9] 
-
+    baseline_cut: 615 
+    time_chunks:
+        __helpstr: separate visibilities in small time intervals 
+        enable: false
+        time_step: 10 
+    spw_average:
+        __helpstr: averages % of RFI in spw specified by the user
+        enable: true
+        spw_width: 3 #channel width of rebinned output table [MHz]
 ```
 * **rfi**:  
     * enable: if True this module is enabled (`True/False`)
@@ -28,6 +36,13 @@ rfi:
     * bad_antenna:  na image (`full_path`)
     * rms_clip: threshold for RFI identification (RFI is everything > std*rms_clip, `int`)
     * noise_measure_edges: min frequency and maximum frequency where to measure average std of visibilities (`[GHz, GHz]`)
+    * baseline_cut: cutoff baseline lenght: <  = Short, > = Long (615m midpoint of baselines of WSRT)
+    * time_chunks: separate visibilities in small time intervals 
+        * enable: if True this module is enabled (`True/False`)
+        * time_step: step time chunks [minutes] (`float`)
+    * spw_average: averages % of RFI in spw of width specified by the user, results stored in tables `rfi.rfi_frequency()`
+        * enable: if True this module is enabled (`True/False`)
+        * spw_width: channel width of rebinned output table [MHz] (`float`)
 
 ```
 beam_shape: 
@@ -46,5 +61,5 @@ plots
 ```
 * **plots**:  
     * enable: if True this module is enabled (`True/False`)
-    * plot_noise: choose to plot % of RFI, 'rfi', or noise, 'noise', in 1D plots (`'str'`)
+    * plot_noise: choose to plot % of RFI, noise, i.e. rms per channel with natural weighting, or factor of noise increase per channel, 'noise_factor'  (`'rfi/noise/noise_factor'`)
     * plot_long_short: plot all baselines, or only the short and the long. All baselines are divided in long and short dividing in two the total number of baselines ordered by length (`all/long/short`)
