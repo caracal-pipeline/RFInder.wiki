@@ -10,6 +10,8 @@ A detailed description of the parameter file used by `rfinder` and its keywords 
 [T3: different output plots](https://github.com/Fil8/RFInder/blob/master/tutorials/T3_rfiplots.ipynb)
 
 ## [RFI Analysis](https://github.com/Fil8/RFInder/wiki/Analysing-RFI)
-A few examples of the outputs provided by `RFInder`. These outputs can be useful for data quality assessment. They give the user an immediate understanding of the RFI affecting its data as well as the percentage of visibilities flagged, if an automated flagger has been run.
+A few examples of the outputs provided by `RFInder`. These outputs can be useful for data quality assessment. They give the user an immediate understanding of the RFI affecting its observation, as well as the percentage of visibilities flagged, if an automated flagger has been run.
+
+
 
 
