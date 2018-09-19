@@ -98,13 +98,13 @@ INFO:rfinder_stats:	 Stokes I natural r.m.s. = 1.432e+00 mJy/b
 
 If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 2D plots of each time chunk:
     
-    - INSERT GIFS
+- INSERT GIFS
 
-    - `.gif` movies of the 1D plots of each time chunk
+- `.gif` movies of the 1D plots of each time chunk
     
     - INSERT GIFS
 
-    - `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
+- `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
     
     - INSERT GIFS
 
