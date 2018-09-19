@@ -1,4 +1,4 @@
-In the same directory of the `.MS` input file, `RFInder` creates a directory `rfi` where all outputs are stored. 
+In the same directory of the `.MS` input file, `RFInder` creates a directory `rfi/` where all outputs are stored. 
 
 This is the structure of the subdirectories:
 
