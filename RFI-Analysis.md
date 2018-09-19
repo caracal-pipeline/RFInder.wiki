@@ -8,15 +8,15 @@ Here the output products of `RFIinder` are shown. These plots can be used to ana
 
 ### `RFInder` operating modes
 
-- `RFInder` has two main operating modes. The first (**rfi_clip**), is used to investigate the presence of RFI in an observation, the latter (**use_flags**) is used to investigate the amount of visibilities flagged by previously run strategy (e.g. manual flagging, [AOflagger](https://sourceforge.net/p/aoflagger/wiki/Home/) output) 
+`RFInder` has two main operating modes. The first (**rfi_clip**), is used to investigate the presence of RFI in an observation, the latter (**use_flags**) is used to investigate the amount of visibilities flagged by previously run strategy (e.g. manual flagging, [AOflagger](https://sourceforge.net/p/aoflagger/wiki/Home/) output).
 
-    - `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (= 5 in the Figures below). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
+- `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (= 5 in the Figures below). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
 
-        - INSERT FIGURE HERE
+   - INSERT FIGURE HERE
 
-   - `RFInder_mode = use_flags` loads the `FLAG` column of an observation and for each baseline determines the % of flagged visibilities per spectral channel. Baselines are then ordered by lenght. The Figure below shows an example of the flags of an AOflagger strategy of the MeerKAT observation shown in the Figure above
+- `RFInder_mode = use_flags` loads the `FLAG` column of an observation and for each baseline determines the % of flagged visibilities per spectral channel. Baselines are then ordered by lenght. The Figure below shows an example of the flags of an AOflagger strategy of the MeerKAT observation shown in the Figure above
      
-        - INSERT FIGURE HERE
+   - INSERT FIGURE HERE
 
 This options are activated in `rfinder_default.yml` by setting `rfi_mode` to `rfi_clip/use_flags`, respectively. 
 
@@ -45,7 +45,7 @@ Dividing an observation in smaller time subsets `RFInder` analyses the variation
 ***
 ### RFInder listobs
 
-- While running, `RFInder` prints to terminal useful information about the `.MS` file similarly to CASA's `listobs`:
+While running, `RFInder` prints to terminal useful information about the `.MS` file similarly to CASA's `listobs`:
 
    - Field Analysed
    - Antenna used and baselines
@@ -56,19 +56,60 @@ Dividing an observation in smaller time subsets `RFInder` analyses the variation
 An example of the output is shown below:
 
 ```
-sssssss
+INFO:rfi:	 ... Field, Antenna & Bandwidth Info ...
+INFO:rfi:	         Field with name NGC315 (Field ID = 0)
+INFO:rfi:	         Total number of antennas:	12
+INFO:rfi:	         Antenna names:		[ 0  1  2  3  4  5  6  7  8  9 10 11]
+INFO:rfi:	         Channel Width [kHz]:	12.20703125
+INFO:rfi:	         Start         [GHz]:	1.249609375
+INFO:rfi:	         End           [GHz]:	1.44959716797
+
+INFO:rfinder_stats:	 ... Baseline info ... 
+
+INFO:rfinder_stats:		 Maximum baseline length     m = 2412.0
+INFO:rfinder_stats:		 Minimum baseline length     m = 36.0
+INFO:rfinder_stats:		 Total number of baselines     = 66.0
+INFO:rfinder_stats:		 Number of baselines < 200 m = 12
+INFO:rfinder_stats:		 Number of baselines > 200 m = 54
+
+INFO:rfinder_stats:	 ...  Observing time Info ... 
+
+INFO:rfinder_stats:	 Start date: 18Sep07:19:39:25
+INFO:rfinder_stats:	 End date  : 18Sep08:07:09:05 
+
+INFO:rfinder_stats:	 ... Altitude/Azimuth info ... 
+
+INFO:rfinder_stats:      ... Altitude = [25.89756116] deg
+INFO:rfinder_stats:      ... Azimuth = [73.02250305] deg
+
+INFO:rfinder_stats:	 ... Noise info ... 
+
+INFO:rfinder_stats:  	 Assumptions on wsrt telescope ...
+INFO:rfinder_stats:		Dish diameter = 25.0 m
+INFO:rfinder_stats:	        ... and SEFD = 523.131552 Jy
+INFO:rfinder_stats:		... and Tsys = 93.0 K
+INFO:rfinder_stats:	 Properties of observation
+INFO:rfinder_stats:		Total number of baselines = 66.0
+INFO:rfinder_stats:		Total number of channels = 16384
+INFO:rfinder_stats:		Observing time on source = 11.50293 h (2 polarisations)
+
+INFO:rfinder_stats:	 Stokes I natural r.m.s.       = 1.432e+00 mJy/b 
+
 ```
 
 ***
 ### `RFInder` gifs
 
-- If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 2D plots of each time chunk:
-     - INSERT GIFS
+If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 2D plots of each time chunk:
+    
+    - INSERT GIFS
 
-- `.gif` movies of the 1D plots of each time chunk
-     - INSERT GIFS
+    - `.gif` movies of the 1D plots of each time chunk
+    
+    - INSERT GIFS
 
-- `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
-     - INSERT GIFS
+    - `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
+    
+    - INSERT GIFS
 
 
