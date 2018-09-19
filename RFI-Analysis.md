@@ -6,7 +6,7 @@ Here the output products of `RFIinder` are shown. These plots can be used to ana
 
 ***
 
-### `RFInder` operating modes
+### `RFInder` operating modes & 2D plots
 
 `RFInder` has two main operating modes. The first (**rfi_clip**), is used to investigate the presence of RFI in an observation, the latter (**use_flags**) is used to investigate the amount of visibilities flagged by previously run strategy (e.g. manual flagging, [AOflagger](https://sourceforge.net/p/aoflagger/wiki/Home/) output).
 
