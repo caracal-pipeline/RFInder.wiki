@@ -7,9 +7,10 @@ rfi
 │
 |
 |
-└───tables
-|    |    table_1
-|    |    table_2
+└───time_chunks
+|    |    file_1
+|    |    file_2
+|    |    file_Ntime_chunks
 │
 └───tables
 |    |    table_1
