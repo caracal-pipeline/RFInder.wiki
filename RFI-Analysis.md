@@ -10,7 +10,7 @@ Here the output products of `RFIinder` are shown. These plots can be used to ana
 
 `RFInder` has two main operating modes. The first (**rfi_clip**), is used to investigate the presence of RFI in an observation, the latter (**use_flags**) is used to investigate the amount of visibilities flagged by previously run strategy (e.g. manual flagging, [AOflagger](https://sourceforge.net/p/aoflagger/wiki/Home/) output).
 
-- `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (= 5 in the Figures below). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
+- `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (in the Figures below, `rms-clip: 5`). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
 
    - INSERT FIGURE HERE
 
@@ -65,25 +65,21 @@ INFO:rfi:	         Start         [GHz]:	1.249609375
 INFO:rfi:	         End           [GHz]:	1.44959716797
 
 INFO:rfinder_stats:	 ... Baseline info ... 
+INFO:rfinder_stats:	     Maximum baseline length     m = 2412.0
+INFO:rfinder_stats:          Minimum baseline length     m = 36.0
+INFO:rfinder_stats:    	     Total number of baselines     = 66.0
+INFO:rfinder_stats:	     Number of baselines < 200 m = 12
+INFO:rfinder_stats:          Number of baselines > 200 m = 54
 
-INFO:rfinder_stats:		 Maximum baseline length     m = 2412.0
-INFO:rfinder_stats:		 Minimum baseline length     m = 36.0
-INFO:rfinder_stats:		 Total number of baselines     = 66.0
-INFO:rfinder_stats:		 Number of baselines < 200 m = 12
-INFO:rfinder_stats:		 Number of baselines > 200 m = 54
-
-INFO:rfinder_stats:	 ...  Observing time Info ... 
-
-INFO:rfinder_stats:	 Start date: 18Sep07:19:39:25
-INFO:rfinder_stats:	 End date  : 18Sep08:07:09:05 
+INFO:rfinder_stats:	 ... Observing time Info ... 
+INFO:rfinder_stats:	     Start date: 18Sep07:19:39:25
+INFO:rfinder_stats:	     End date  : 18Sep08:07:09:05 
 
 INFO:rfinder_stats:	 ... Altitude/Azimuth info ... 
-
-INFO:rfinder_stats:      ... Altitude = [25.89756116] deg
-INFO:rfinder_stats:      ... Azimuth = [73.02250305] deg
+INFO:rfinder_stats:          Altitude = [25.89756116] deg
+INFO:rfinder_stats:          Azimuth = [73.02250305] deg
 
 INFO:rfinder_stats:	 ... Noise info ... 
-
 INFO:rfinder_stats:  	 Assumptions on wsrt telescope ...
 INFO:rfinder_stats:		Dish diameter = 25.0 m
 INFO:rfinder_stats:	        ... and SEFD = 523.131552 Jy
@@ -93,7 +89,7 @@ INFO:rfinder_stats:		Total number of baselines = 66.0
 INFO:rfinder_stats:		Total number of channels = 16384
 INFO:rfinder_stats:		Observing time on source = 11.50293 h (2 polarisations)
 
-INFO:rfinder_stats:	 Stokes I natural r.m.s.       = 1.432e+00 mJy/b 
+INFO:rfinder_stats:	 Stokes I natural r.m.s. = 1.432e+00 mJy/b 
 
 ```
 
