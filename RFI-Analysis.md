@@ -81,13 +81,13 @@ INFO:rfinder_stats:          Azimuth = [73.02250305] deg
 
 INFO:rfinder_stats:	 ... Noise info ... 
 INFO:rfinder_stats:  	 Assumptions on wsrt telescope ...
-INFO:rfinder_stats:		Dish diameter = 25.0 m
-INFO:rfinder_stats:	        ... and SEFD = 523.131552 Jy
-INFO:rfinder_stats:		... and Tsys = 93.0 K
+INFO:rfinder_stats:	     Dish diameter = 25.0 m
+INFO:rfinder_stats:	     ... and SEFD = 523.131552 Jy
+INFO:rfinder_stats:          ... and Tsys = 93.0 K
 INFO:rfinder_stats:	 Properties of observation
-INFO:rfinder_stats:		Total number of baselines = 66.0
-INFO:rfinder_stats:		Total number of channels = 16384
-INFO:rfinder_stats:		Observing time on source = 11.50293 h (2 polarisations)
+INFO:rfinder_stats:	     Total number of baselines = 66.0
+INFO:rfinder_stats:	     Total number of channels = 16384
+INFO:rfinder_stats:	     Observing time on source = 11.50293 h (2 polarisations)
 
 INFO:rfinder_stats:	 Stokes I natural r.m.s. = 1.432e+00 mJy/b 
 
