@@ -1,21 +1,74 @@
-Here you can find the output products of `RFIinder`, that can be used to analyse Radio Frequency Interference (RFI) over the bandwidth of an observations and for each baseline. 
+### Introduction
 
-- The main function of `RFInder` is to sort the visibilities (or the flags) in an MS file by baseline, frequency and time, with the baselines sorted by length. This allows show the amount of flagged visibilities of an observation for each baseline and frequency channel and highlight the dependence of RFI by the length of the baseline receiving that signal. `RFInder` investigates the RFI signal of different correlations (e.g. XX,YY,XY,YX) in two main ways. One before running an automated flagger (RFI investigation) and one for an a posteriori investigation of the flagged visibilities. 
-    
-**RFI options**
-    
-- RFI investigation: for each baseline the r.m.s is measured in a RFI free frequency interval selected by the user. For each baseline, is considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (= 5 in the Figures below). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
+Here the output products of `RFIinder` are shown. These plots can be used to analyse the Radio Frequency Interference (RFI) affecting an observations over each baseline and spectral channel. 
 
-- FLAGS investigation: `RFInder` opens the FLAG column of an MS file (the flags made by the observer, and/or the result of an automated flagger) and plots the percentage of flags for each baseline. Baselines are ordered by length. This tool is useful to see how many visibilities have been flagged in an observation. The Figure below shows the FLAGS of a run of aoflagger on the same observation of the Figure above. 
+- The main capability of `RFInder` is to sort the visibilities of an observation of a radio interferometer on by baseline, frequency and time, with the baselines sorted by length. This allows to show the amount of flagged visibilities for each baseline and frequency channel and study the dependence of RFI by the length of the baseline detecting that signal. 
 
-This options are activated in `rfinder_default.yml` by setting `use_flags` to `False/True`, respectively. 
+***
 
-**Plotting options**
+### `RFInder` operating modes
 
-- Particular importance is given to the dependence of RFI from the length of the baseline detecting it. This can be shown in different ways, in particular, by looking at the difference in % of flagged visibilities in baseline below and above a certain length. 
+- `RFInder` has two main operating modes. The first (**rfi_clip**), is used to investigate the presence of RFI in an observation, the latter (**use_flags**) is used to investigate the amount of visibilities flagged by previously run strategy (e.g. manual flagging, [AOflagger](https://sourceforge.net/p/aoflagger/wiki/Home/) output) 
 
+    - `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (= 5 in the Figures below). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
 
-- `RFInder` selects all visibilities, and visibilities above and below a length given by the user. `RFInder` averages the %of RFI (or Flags) of those baselines and estimates how the natural weighted r.m.s. of the observation given the loss of visibilities. The figure below shows the % of visibilities for baselines above and below 200 m at the MeerKAT telescope. 
+        - INSERT FIGURE HERE
 
-- `RFInder` divides an observation in small time sets of length given by the user. Selecting a spectral window (of width given by the user) we can look at the % of RFI by altitude and azimuth of an observation. Figure XXXX shows the % of RFI every 10 minutes an observation of XXX hours in the spectral window XXXX.
+   - `RFInder_mode = use_flags` loads the `FLAG` column of an observation and for each baseline determines the % of flagged visibilities per spectral channel. Baselines are then ordered by lenght. The Figure below shows an example of the flags of an AOflagger strategy of the MeerKAT observation shown in the Figure above
+     
+        - INSERT FIGURE HERE
+
+This options are activated in `rfinder_default.yml` by setting `rfi_mode` to `rfi_clip/use_flags`, respectively. 
+
+***
+### `RFInder` 1D plots
+
+The same information shown in the 2D plots shown above can be shown also in 1D, where one can determine the % of RFI/flagged visibilities per spectral channel for all baselines. 
+
+- INSERT FIGURES HERE
+
+Or selecting only baselines below/above a certain length.
+
+- INSERT FIGURES HERE
+
+Assuming that the output data-cubes will be produced with natural weighting, `RFInder` estimates the noise per spectral channel given the RFI/flags present in the observation. This option is available for both the [Apertif](https://www.astron.nl/astronomy-group/apertif/apertif) and the [MeerKAT](https://www.ska.ac.za/science-engineering/meerkat/) telescopes ($T_{sys}/{\rm eff (K)} = 93$ and $30$, respectively.)
+
+***
+### `RFInder` Altitude/Azimuth plots
+
+Dividing an observation in smaller time subsets `RFInder` analyses the variation of RFI/flags with the Altitude and Azimuth of the target of the observation. This can be done on spectral windows of width given by the user.
+
+- The `time_step` option specifies the lenght of the subsets in minutes. 
+- The `time_width` parameter specifies the width of the subspectral windows in MHz.
+   - INSERT FIGURE HERE
+
+***
+### RFInder listobs
+
+- While running, `RFInder` prints to terminal useful information about the `.MS` file similarly to CASA's `listobs`:
+
+   - Field Analysed
+   - Antenna used and baselines
+   - Spectral window and channel width
+   - Start and end time of the observation
+   - Thermal noise per channel (assuming natural weighting)
+
+An example of the output is shown below:
+
+```
+sssssss
+```
+
+***
+### `RFInder` gifs
+
+- If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 2D plots of each time chunk:
+     - INSERT GIFS
+
+- `.gif` movies of the 1D plots of each time chunk
+     - INSERT GIFS
+
+- `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
+     - INSERT GIFS
+
 
