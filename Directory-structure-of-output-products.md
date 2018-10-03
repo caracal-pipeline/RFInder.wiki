@@ -4,14 +4,16 @@ This is the structure of the subdirectories:
 
 ```
 rfi
-|
-└───time_chunks
+|    rfi_base_full.fits
+|    ... % of RFI par baseline and frequency channel
+|    
+└─── time_chunks
 |    |    rfi_base_000m.fits
 |    |    rfi_base_XXXm.fits
 |    |    ... for each time chunk of width XXX  
-|    |        % of RFI or flags per baseline and frequency channel    
+|    |        % of RFI or flags par baseline and frequency channel    
 │
-└───tables
+└─── tables
 |    |    msname_root_rfi_XXXm.fits
 |    |    ... for 
 |    |        
