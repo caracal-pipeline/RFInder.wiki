@@ -52,7 +52,7 @@ rfi
      |    | 
      |    
      └─── time_chunks
-           |
+          |
           └─── 1D
           |    |    flags_XXXm_sl_rfi.png
           |    |    ... % of rfi par channel for all,short,long baselines because of RFI clipped
