@@ -6,7 +6,11 @@ This is the structure of the subdirectories:
 rfi
 |    rfi_base_full.fits
 |    ... % of RFI par baseline and frequency channel
-|    
+|        full observation
+|
+|    flags_base_full.fits
+|    ... % of flagged visibilities par baseline and frequency channel
+|   
 └─── time_chunks
 |    |    rfi_base_000m.fits
 |    |    rfi_base_XXXm.fits
@@ -14,32 +18,51 @@ rfi
 |    |        % of RFI or flags par baseline and frequency channel    
 │
 └─── tables
-|    |    msname_root_rfi_XXXm.fits
-|    |    ... for 
-|    |        
+|    |    msname_root_rfi_full.fits
+|    |    ... table with % of rfi flagged and noise per channel for all, short, long baselines 
+|    |
+|    |    msname_root_rfi_full_spwbin.fits
+|    |    ... table with % of rfi flagged and noise per channel for all, short, long baselines 
+|    |        binned over channels of width given by the spwbin parameter    
+|    |
 |    └───time_chunks
 |        |    msname_root_rfi_XXXm.fits
 |        |    ... for each time chunk of width XXX  
 |        |        table with % of rfi flagged and noise per channel for all, short, long baselines 
 |        |
-|        |    msname_root_rfi_XXXm_spwbin.fits**
+|        |    msname_root_rfi_XXXm_spwbin.fits
 |        |    ... for each time chunk of width XXX  
 |        |        table with % of rfi flagged and noise for all, short, long baselines
 |        |        binned over channels of width given by the spwbin parameter
 |        |
-|        |    msname_root_flags_XXXm.fits**
+|        |    msname_root_flags_XXXm.fits
 |        |    ... for each time chunk of width XXX  
 |        |        table with % of flags and consequent noise per channel for all, short, long baselines 
 |        |
-|        |    msname_root_rfi_XXXm_spwbin.fits**
+|        |    msname_root_rfi_XXXm_spwbin.fits
 |        |    ... for each time chunk of width XXX  
 |        |        table with % of flags and consequent noise for all, short, long baselines
 |        |        binned over channels of width given by the spwbin parameter
 |
 └─── plots
-     │    file011.txt
-     │    file012.txt
-     │
+     │    rfi_base_full.png
+     |    ... % of rfi par baseline and channel full observation
+     |
+     |    noise_full_sl_rfi.png
+     │    ... expected noise par channel for all,short,long baselines because of RFI clipped
+     |
+     |    noise_factor_full_sl_rfi.png
+     │    ... factor of noise increase over over channel for all,short,long baselines
+     |
+     │    flags_base_full.png
+     |    ... % of flags par baseline and channel
+     |
+     |    noise_full_sl_flags.png
+     │    ... expected noise par channel for all,short,long baselines because of flags
+     |
+     |    noise_factor_full_sl_flags.png
+     │    ... factor of noise increase over over channel for all,short,long baselines because of flags
+     │    
      └─── altaz
      |    │    AltAz_rfiXXXX-XXXXMHz.png
      |    │    ... Altitude vs. Azimuth plot with colorcoded the % of RFI flagged per time chunk 
