@@ -39,7 +39,7 @@ Assuming that the output data-cubes will be produced with natural weighting, `RF
 Dividing an observation in smaller time subsets `RFInder` analyses the variation of RFI/flags with the Altitude and Azimuth of the target of the observation. This can be done on spectral windows of width given by the user.
 
 - The `time_step` option specifies the lenght of the subsets in minutes. 
-- The `time_width` parameter specifies the width of the subspectral windows in MHz.
+- The `spw_width` parameter specifies the width of the subspectral windows in MHz.
    - INSERT FIGURE HERE
 
 ***
