@@ -12,7 +12,7 @@ Here the output products of `RFIinder` are shown. These plots can be used to ana
 
 - `RFInder_mode = rfi_clip` loads the `DATA` column of an observation, i.e. the visibilities. For each baseline, the r.m.s. is measured in a RFI free frequency interval selected by the user. `RFInder` considers as RFI considered as RFI all signal that has amplitude > (threshold x r.m.s). The threshold is selected by the user (in the Figures below, `rms-clip: 5`). For each baseline, the percentage of visibilities that are RFI is recorded. This, considered as RFI signal, is plotted with the baselines ordered by length, as shown in the Figure below.
 
-   - INSERT FIGURE HERE
+![Time_2Dplot_movie](https://github.com/caracal-pipeline/RFInder/assets/16665629/6469dcf0-62fc-4203-91b1-3b3ff24f8d51)
 
 - `RFInder_mode = use_flags` loads the `FLAG` column of an observation and for each baseline determines the % of flagged visibilities per spectral channel. Baselines are then ordered by lenght. The Figure below shows an example of the flags of an AOflagger strategy of the MeerKAT observation shown in the Figure above
      
@@ -23,13 +23,9 @@ This options are activated in `rfinder_default.yml` by setting `rfi_mode` to `rf
 ***
 ### `RFInder` 1D plots
 
-The same information shown in the 2D plots shown above can be shown also in 1D, where one can determine the % of RFI/flagged visibilities per spectral channel for all baselines. 
+The same information shown in the 2D plots shown above can be shown also in 1D, where one can determine the % of RFI/flagged visibilities per spectral channel for all baselines. Or selecting only baselines below/above a certain length.
 
-- INSERT FIGURES HERE
-
-Or selecting only baselines below/above a certain length.
-
-- INSERT FIGURES HERE
+![TimeChunks_1D_flags](https://github.com/caracal-pipeline/RFInder/assets/16665629/b90c0375-95df-4c8a-b5c9-ca672028de8e)
 
 Assuming that the output data-cubes will be produced with natural weighting, `RFInder` estimates the noise per spectral channel given the RFI/flags present in the observation. This option is available for both the [Apertif](https://www.astron.nl/astronomy-group/apertif/apertif) and the [MeerKAT](https://www.ska.ac.za/science-engineering/meerkat/) telescopes ($T_{sys}/{\rm eff (K)} = 93$ and $30$, respectively.)
 
