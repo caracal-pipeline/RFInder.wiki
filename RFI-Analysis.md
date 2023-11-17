@@ -16,7 +16,7 @@ Here the output products of `RFIinder` are shown. These plots can be used to ana
 
 - `RFInder_mode = use_flags` loads the `FLAG` column of an observation and for each baseline determines the % of flagged visibilities per spectral channel. Baselines are then ordered by lenght. The Figure below shows an example of the flags of an AOflagger strategy of the MeerKAT observation shown in the Figure above
      
-   - INSERT FIGURE HERE
+![Time_2Dplot_movie](https://github.com/caracal-pipeline/RFInder/assets/16665629/d21357de-d517-44b0-9304-6413b4169dd1)
 
 This options are activated in `rfinder_default.yml` by setting `rfi_mode` to `rfi_clip/use_flags`, respectively. 
 
