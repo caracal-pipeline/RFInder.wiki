@@ -3,9 +3,21 @@
 ```
 general:
     __helpstr: General INPUT directories and filenames
-    workdir: /Users/maccagni/Projects/FornaX/ATCA/ 
-    msname: ['WSRTA110311_B000.MS'] 
-    verbose: False
+    workdir:  /home/username/working/Project1/data/    #full path to working directory
+    outdir:  results/                                  #full path to working output directory
+    outlabel:  out_0                                   #label of output directory: rfi_stokes_label
+    msname: example.ms                                 #name of input ms file
+    field: 0                                           #field ID of target of file
+    cleanup_enable: true                               #remove intermediate results
+    ncpu: 4                                            #number of cpu to get the total flagged data
+    telescope:                                         #telescope of the observations (needed for antenna diameter)
+        __helpstr: Telescope of the observations, needed for determining sefd and alt/az
+        name: meerkat                                  #name of the telescope for auto-completion of the following info. Available choices [meerkat, wsrt, apertif]
+        diameter:                                      #diameter of the telescope in meters
+        tsyseff:                                       #effective system temperature in Kelvin
+        long:                                          #longitude of the telescope
+        lat:                                           #latitude of the telescope
+        height:                                        #height/altitude of location
 ```
 * **general**:  
     * workdir: full path to working directory (`full_path`)
@@ -58,6 +70,17 @@ plots
     enable: false
     plot_noise: 'rfi' 
     plot_long_short: false
+    plot_summary:
+        __helpstr: plot total % flagged visibilities
+        enable: true
+        axis: [ant, scan, corr]                        # Avalable choices [ant, corr, scan]
+        report: true
+    movies:
+        __helpstr: make movies of output plots
+        2d_gif: true 
+        1d_gif: true
+        altaz_gif: true
+        movies_in_report: true
 ```
 * **plots**:  
     * enable: if True this module is enabled (`True/False`)
