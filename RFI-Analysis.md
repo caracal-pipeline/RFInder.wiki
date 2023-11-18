@@ -39,6 +39,13 @@ Dividing an observation in smaller time subsets `RFInder` analyses the variation
    - INSERT FIGURE HERE
 
 ***
+
+### `RFInder` gifs
+
+If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 1D and 2D plots of each time chunk. A movie representing each sub-spectral window is generated for the Altitude/Azimuth plots.
+
+***
+
 ### RFInder listobs
 
 While running, `RFInder` prints to terminal useful information about the `.MS` file similarly to CASA's `listobs`:
@@ -89,19 +96,5 @@ INFO:rfinder_stats:	 Stokes I natural r.m.s. = 1.432e+00 mJy/b
 
 ```
 
-***
-### `RFInder` gifs
-
-If the options `1d/2d/altaz_gif` of the parameter file are activated, `RFInder` can produce short movies of the output plots. In particular, a `.gif` movie of the 2D plots of each time chunk:
-    
-- INSERT GIFS
-
-- `.gif` movies of the 1D plots of each time chunk
-    
-    - INSERT GIFS
-
-- `.gif` movies of the Altitude/Azimuth plots of each sub-spectral window
-    
-    - INSERT GIFS
 
 
