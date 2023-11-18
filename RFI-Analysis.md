@@ -36,7 +36,8 @@ Dividing an observation in smaller time subsets `RFInder` analyses the variation
 
 - The `time_step` option specifies the lenght of the subsets in minutes. 
 - The `spw_width` parameter specifies the width of the subspectral windows in MHz.
-   - INSERT FIGURE HERE
+
+![AltAz_movie](https://github.com/caracal-pipeline/RFInder/assets/16665629/89b2229d-5ac1-432f-bc23-0c419a185403)
 
 ***
 
