@@ -46,23 +46,32 @@ rfi
 |
 └─── plots
      │    rfi_base_full.png
-     |    ... % of rfi par baseline and channel full observation
+     |    ... % of rfi per baseline and channel full observation
      |
      |    noise_full_sl_rfi.png
-     │    ... expected noise par channel for all,short,long baselines because of RFI clipped
+     │    ... expected noise per channel for all,short,long baselines because of RFI clipped
      |
      |    noise_factor_full_sl_rfi.png
-     │    ... factor of noise increase over over channel for all,short,long baselines
+     │    ... factor of noise increase over channel for all,short,long baselines
      |
      │    flags_base_full.png
-     |    ... % of flags par baseline and channel
+     |    ... % of flags per baseline and channel
      |
      |    noise_full_sl_flags.png
-     │    ... expected noise par channel for all,short,long baselines because of flags
+     │    ... expected noise per channel for all,short,long baselines because of flags
      |
      |    noise_factor_full_sl_flags.png
      │    ... factor of noise increase over over channel for all,short,long baselines because of flags
      │    
+     |    ant-summary.png
+     │    ... % of flags per antenna
+     │ 
+     |    corr-summary.png
+     │    ... % of flags per correlation
+     │ 
+     |    scan-summary.png
+     │    ... % of flags per scan
+     │ 
      └─── altaz
      |    │    AltAz_rfiXXXX-XXXXMHz.png
      |    │    ... Altitude vs. Azimuth plot with colorcoded the % of RFI flagged per time chunk 
