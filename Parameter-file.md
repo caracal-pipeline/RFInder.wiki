@@ -65,22 +65,25 @@ beam_shape:
     * enable: if True this module is enabled (`True/False`)
 
 ```
-plots
-    __helpstr: plot rfi over different axes 
-    enable: false
-    plot_noise: 'rfi' 
-    plot_long_short: false
+plots:
+    __helpstr: plot rfi over different axes
+    plot_detail:
+        __helpstr: plot formats
+        enable: true
+        plot_noise: 'rfi'                              #choose to plot % of RFI, 'rfi', or noise, 'noise', or factor of noise increase, 'noise_factor' in 1D plots
+        plot_long_short: true                          #plot all baselines, or only the short and the long
+        movies:
+            __helpstr: make movies of output plots
+            2d_gif: true
+            1d_gif: true
+            altaz_gif: true
+            movies_in_report: true
     plot_summary:
         __helpstr: plot total % flagged visibilities
         enable: true
-        axis: [ant, scan, corr]                        # Avalable choices [ant, corr, scan, freq]
-        report: true
-    movies:
-        __helpstr: make movies of output plots
-        2d_gif: true 
-        1d_gif: true
-        altaz_gif: true
-        movies_in_report: true
+        axis: [ant, scan, corr, freq]                  #avalable choices [ant, corr, scan, freq]
+        antenna:                                       #select an antenna to get summary
+        report: true                                   #generate html report with the results
 ```
 * **plots**:  
     * enable: if True this module is enabled (`True/False`)
