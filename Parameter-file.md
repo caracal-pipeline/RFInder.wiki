@@ -73,7 +73,7 @@ plots
     plot_summary:
         __helpstr: plot total % flagged visibilities
         enable: true
-        axis: [ant, scan, corr]                        # Avalable choices [ant, corr, scan]
+        axis: [ant, scan, corr]                        # Avalable choices [ant, corr, scan, freq]
         report: true
     movies:
         __helpstr: make movies of output plots
