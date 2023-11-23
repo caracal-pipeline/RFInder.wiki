@@ -67,7 +67,7 @@ beam_shape:
 ```
 plots:
     __helpstr: plot rfi over different axes
-    plot_detail:
+    plot_details:
         __helpstr: plot formats
         enable: true
         plot_noise: 'rfi'                              #choose to plot % of RFI, 'rfi', or noise, 'noise', or factor of noise increase, 'noise_factor' in 1D plots
